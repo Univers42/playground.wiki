@@ -19,8 +19,11 @@ contributor ──► pull request ──► quality gate ──► review ─�
 | `readme-gate.toml` | The policy of the gate: language, allowed characters, vocabulary, blocked words. |
 | `.markdownlint-cli2.jsonc` | The Markdown rules. |
 | `scripts/build.mjs`, `src/` | The build that turns the article into a web page. |
-| `.github/workflows/readme-gate.yml` | Runs the gate on every pull request and on `main`. |
-| `.github/workflows/pages.yml` | Builds and deploys the site on every push to `main`. |
+| `.github/workflows/readme-gate.yml` | Runs the gate on every pull request and on `main` and `develop`. |
+| `.github/workflows/conventions.yml`, `scripts/conventions.py`, `commitlint.config.mjs` | Check branch names, issue links and commit messages on every pull request. |
+| `.githooks/commit-msg` | The same commit rules on your laptop, from [Univers42/scripts](https://github.com/Univers42/scripts). |
+| `.github/workflows/pages.yml` | Builds the site on every pull request, and deploys it on every push to `main`. |
+| `.github/workflows/game.yml`, `scripts/game.py` | The [Contribution game](Contribution-Game) scoreboard. |
 | `.github/CONTRIBUTING.md` | The rules for contributors (in Spanish). |
 
 ## Tools the gate reuses

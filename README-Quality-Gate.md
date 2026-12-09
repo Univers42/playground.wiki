@@ -41,10 +41,10 @@ Exit codes: `0` clean, `1` findings, `2` the gate itself could not run.
 A correct proper name or book title can be reported as a spelling error. Do not misspell it to please the machine.
 
 1. Say so in your pull request.
-2. A maintainer adds the name to `[vocabulary]` in `readme-gate.toml` on `main`.
+2. A maintainer adds the name to `[vocabulary]` in `readme-gate.toml` on `develop`.
 3. Re-run the check.
 
-The policy is always read from `main`. Editing `readme-gate.toml` in your own pull request does not change your own result.
+The policy is always read from the branch your pull request targets. Editing `readme-gate.toml` in your own pull request does not change your own result.
 
 ## What it cannot do
 

@@ -11,10 +11,14 @@ You are pushing to the original repository. Push to your fork: `git remote -v` m
 **`Updates were rejected because the remote contains work that you do not have`**
 Someone pushed before you. Run `git pull --rebase`, then push again.
 
-**I committed on `main` by mistake**
-Move the commit to a branch: `git switch -c fix/my-change`. Then open the pull request from that branch.
+**I committed on `develop` or `main` by mistake**
+Move the commit to a branch: `git switch -c feature/my-change`. Then open the pull request from that branch.
+
+**`[ERROR] Commit header must match` (or another `[ERROR]`) when I commit**
+The hook from `.githooks` refused the message, and nothing was committed. Read the reason it prints, then commit again with a message like `docs(readme): Corrige la fecha de la batalla de Lodi`. See [Contribution workflow](Contribution-Workflow#6-commit-with-a-conventional-message).
 
 **Merge conflict in `README.md`**
+
 1. Open the file and look for `<<<<<<<`, `=======`, `>>>>>>>`.
 2. Keep the text you want and delete the three markers.
 3. `git add README.md`, then `git commit`.
@@ -29,6 +33,30 @@ Open **Files changed** and read the annotation. The most common causes are an in
 
 **The check reports a correct name as a spelling error**
 Ask for it to be added to the vocabulary. See [README quality gate](README-Quality-Gate#when-the-gate-is-wrong).
+
+## Conventions
+
+The `conventions` check prints one line per problem, with where it is: the branch, the description, the title or a commit.
+
+**`is not a gitflow branch name`**
+GitHub cannot rename the branch of an open pull request. Rename it, push it, open a new pull request and close the old one:
+
+```sh
+git branch -m feature/12-lodi-date
+git push -u origin feature/12-lodi-date
+```
+
+**`branches merge into develop, not into main`**
+Your pull request targets the wrong branch. Click **Edit** next to its title and change the base to `develop`. The check runs again.
+
+**`say which issue this solves`**
+Edit the description of the pull request and add `Closes #<number>`. The check runs again by itself.
+
+**A problem in the title**
+Edit the title so that it reads like a commit message: `docs(readme): Corrige la fecha de la batalla de Lodi`.
+
+**A problem in `commit <sha>`**
+Rewrite that commit's message. For the last commit, `git commit --amend`; for an older one, `git rebase -i upstream/develop` and mark it `reword`. Then send your branch again with `git push --force-with-lease`. Rewriting your own branch is fine; never rewrite `develop` or `main`.
 
 ## Running the gate locally
 

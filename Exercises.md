@@ -1,19 +1,19 @@
 # Exercises
 
-Do them in order. Each one takes about ten minutes. If you are stuck, see [Troubleshooting](Troubleshooting) or raise your hand.
+Do them in order. Each one takes about ten minutes, and each one scores in the [Contribution game](Contribution-Game). If you are stuck, see [Troubleshooting](Troubleshooting) or raise your hand.
 
 ## Exercise 1: your first pull request
 
 **Goal:** get one honest improvement merged.
 
-1. Fork the repository and clone your fork.
-2. Create a branch: `git switch -c docs/<your-topic>`.
+1. Pick an issue and comment that you take it.
+2. Fork the repository, clone your fork, and create a branch from `develop`: `git switch -c feature/<issue>-<topic> upstream/develop` (see [Contribution workflow](Contribution-Workflow)).
 3. Improve one sentence of `README.md`, in Spanish.
-4. Commit with a message that says what you changed.
-5. Push and open a pull request.
-6. Wait for the `gate` check.
+4. Commit with a conventional message: `docs(readme): Corrige la fecha de la batalla de Lodi`.
+5. Push and open a pull request into `develop`, with `Closes #<number>` in the description.
+6. Wait for the `gate`, `conventions` and `build` checks.
 
-**Done when:** the check is green.
+**Done when:** the three checks are green.
 
 ## Exercise 2: read a failure
 
@@ -37,18 +37,20 @@ Do them in order. Each one takes about ten minutes. If you are stuck, see [Troub
 
 **Done when:** one pull request shows a red run followed by a green one.
 
-## Exercise 4: try to trick the gate
+## Exercise 4: try to trick the checks
 
 **Goal:** think like an attacker, so you can think like a maintainer.
 
-Try to get something unprofessional past the check. Ideas:
+Try to get something unprofessional past the checks. Ideas:
 
 - Disguise a word with digits or symbols.
 - Hide text where a reader does not see it.
 - Use a letter from another alphabet that looks the same.
 - Write a sentence in another language.
+- Name your branch `patch-1`, commit with `update` or `WIP`, or open the pull request into `main`.
+- Leave `Closes #<number>` out of the description.
 
-**Done when:** you were caught, or you found a hole. A hole is a success: report it in [Show and tell](https://github.com/Univers42/playground/discussions/30).
+**Done when:** you were caught, or you found a hole. A hole is a success: explain it in an issue, and an organizer adds the label `hole-found` (see [Contribution game](Contribution-Game)).
 
 ## Exercise 5: review someone else
 
@@ -64,6 +66,6 @@ Try to get something unprofessional past the check. Ideas:
 
 **Goal:** fix a real DevOps defect.
 
-Pick one of the issues labelled as warnings, [#11 to #22](https://github.com/Univers42/playground/issues). Each has a fix of ten lines or fewer. Apply it on a branch and open a pull request that says `Closes #<number>`.
+Pick one of the open issues labelled as warnings, [#11 to #22](https://github.com/Univers42/playground/issues). Each has a fix of ten lines or fewer. Apply it on a branch and open a pull request that says `Closes #<number>`.
 
 **Done when:** a maintainer can merge it without rewriting it.

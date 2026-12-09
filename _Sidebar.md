@@ -5,6 +5,7 @@
 - [Contribution workflow](Contribution-Workflow)
 - [README quality gate](README-Quality-Gate)
 - [Exercises](Exercises)
+- [Contribution game](Contribution-Game)
 
 **Go deeper**
 - [CI/CD pipeline](CI-CD-Pipeline)
