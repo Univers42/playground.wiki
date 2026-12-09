@@ -58,7 +58,25 @@ Edit the title so that it reads like a commit message: `docs(readme): Corrige la
 **A problem in `commit <sha>`**
 Rewrite that commit's message. For the last commit, `git commit --amend`; for an older one, `git rebase -i upstream/develop` and mark it `reword`. Then send your branch again with `git push --force-with-lease`. Rewriting your own branch is fine; never rewrite `develop` or `main`.
 
-## Running the gate locally
+## Running make and the gate locally
+
+**`make: command not found`**
+Install it: `sudo apt install make` on Debian or Ubuntu, `xcode-select --install` on macOS. On Windows, work inside WSL.
+
+**`✖ <tool> is missing` or `Node.js ... is too old for Vite 7`**
+Install what the message names, from the link it gives. If that fails, the same command with `docker-` in front (`make docker`, `make docker-check`) needs only Docker. The first run builds the image and takes a few minutes.
+
+**`⚠ ... could not run, which says nothing about your work`**
+A tool or the network failed, not your change. Read the lines above it, or try the Docker command it suggests.
+
+**`Address already in use`**
+Another program uses port 8000. Pick another: `make PORT=8001`.
+
+**`could not run: there is no upstream/develop to compare with`**
+`make check` compares your branch with the repository you forked. Run `git remote add upstream https://github.com/Univers42/playground.git`, then `git fetch upstream`.
+
+**`⚠ vendor/markdown-engine is not at <commit>`**
+`make` never touches an engine clone you already have. To build with the commit CI uses, delete `vendor/markdown-engine` and run `make` again.
 
 **`pipx: command not found`**
 Install it: `python3 -m pip install --user pipx`, then `python3 -m pipx ensurepath`, and reopen the terminal.
@@ -73,7 +91,7 @@ Install Java 17 or later and check with `java -version`.
 It is downloading LanguageTool. Let it finish; the next run is fast.
 
 **Exit code 2**
-The gate itself could not run (a missing tool, no network). It is not a verdict on your text. Read the last line of the output.
+The check itself could not run (a missing tool, no network). It is not a verdict on your work. Read the last line of the output.
 
 ## Still stuck?
 

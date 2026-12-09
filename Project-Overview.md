@@ -14,7 +14,10 @@ contributor ──► pull request ──► quality gate ──► review ─�
 
 | Path | Role |
 |---|---|
-| `README.md` | The article, in Spanish, written in Markdown. |
+| `README.md` | Presents the game, the seminar it was built for and how to start, in Spanish. The gate checks it. |
+| `index.omd` | The page about Napoleon that the site is built from. |
+| `Makefile` | One command per task: `make` serves the site on localhost, `make check` runs the checks of a pull request, `make help` lists the rest. |
+| `Dockerfile` | Every tool the `Makefile` needs, for `make docker` and `make docker-check` on a machine where installing them fails. |
 | `scripts/readme_gate.py` | The quality gate: one Python file that calls existing tools. |
 | `readme-gate.toml` | The policy of the gate: language, allowed characters, vocabulary, blocked words. |
 | `.markdownlint-cli2.jsonc` | The Markdown rules. |

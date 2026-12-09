@@ -17,22 +17,25 @@ An automatic reviewer that never gets tired. It reads the proposed `README.md` a
 
 ## Run it yourself
 
-You need Java 17 or later, Node.js and `pipx`.
+`make check` runs it with the other checks of a pull request, and `make test` runs its self-test. Or call it directly; you need Java 17 or later, Node.js, Python 3.12 and `pipx`:
 
 ```sh
-pipx run scripts/readme_gate.py              # check README.md
-pipx run scripts/readme_gate.py --self-test  # prove the gate still catches known tricks
+pipx run --python python3.12 scripts/readme_gate.py              # check README.md
+pipx run --python python3.12 scripts/readme_gate.py --self-test  # prove the gate still catches known tricks
 ```
+
+With only Docker installed, `make docker-check` does the same.
 
 The first run downloads LanguageTool; later runs are fast.
 
 ## Read a finding
 
 ```text
-README.md:85: [language] «He was a great general anyway.» reads as 'en'; the document language is 'es'
+README.md:3: [spelling] «increible»: Se ha encontrado un posible error ortográfico. Suggested: «increíble», «increíbles». [MORFOLOGIK_RULE_ES]
+  To fix spelling: correct the word; a correct name the dictionary does not know goes in the vocabulary of readme-gate.toml, through its own pull request into develop
 ```
 
-File, line, the check that fired, the text concerned, the reason. In a pull request the same message appears next to the line in **Files changed**.
+File, line, the check that fired, the text concerned, the reason, and LanguageTool's correction when it has one. Under the list, one line per kind of finding says how to fix it. In a pull request the same message appears next to the line in **Files changed**.
 
 Exit codes: `0` clean, `1` findings, `2` the gate itself could not run.
 

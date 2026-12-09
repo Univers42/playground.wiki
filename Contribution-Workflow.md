@@ -44,14 +44,16 @@ Edit `README.md`, the styles, the HTML or anything the issue asks for. Keep the 
 ## 5. Check before you push
 
 ```sh
-pipx run scripts/readme_gate.py
+make check
 ```
+
+It builds the site, runs the README gate and checks your branch name and commits, as the pull request will. Every problem comes with the way to fix it. If a tool is missing, `make` names it and where to get it; `make docker-check` runs the same checks with only Docker installed. `make` alone serves the site on <http://localhost:8000> so you can see your change.
 
 If it prints findings, fix them now. It is faster than waiting for the server to tell you. See [README quality gate](README-Quality-Gate).
 
 ## 6. Commit with a conventional message
 
-Turn on the hook once; it checks each message as you commit:
+The first `make` turns on the hook that checks each message as you commit. Without `make`, turn it on yourself:
 
 ```sh
 git config core.hooksPath .githooks
