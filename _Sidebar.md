@@ -1,13 +1,13 @@
-**[Home](Home)**
+**[Inicio](Home)**
 
-**Start here**
-- [Project overview](Project-Overview)
-- [Contribution workflow](Contribution-Workflow)
-- [README quality gate](README-Quality-Gate)
-- [Exercises](Exercises)
-- [Contribution game](Contribution-Game)
+**Primeros pasos**
+- [Descripción del proyecto](Project-Overview)
+- [Cómo contribuir](Contribution-Workflow)
+- [Control del README](README-Quality-Gate)
+- [Ejercicios](Exercises)
+- [Juego de contribuciones](Contribution-Game)
 
-**Go deeper**
-- [CI/CD pipeline](CI-CD-Pipeline)
-- [DevOps lessons](DevOps-Lessons)
-- [Troubleshooting](Troubleshooting)
+**Para profundizar**
+- [Integración y despliegue continuos](CI-CD-Pipeline)
+- [Lecciones de DevOps](DevOps-Lessons)
+- [Resolución de problemas](Troubleshooting)

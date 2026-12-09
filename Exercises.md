@@ -1,71 +1,36 @@
-# Exercises
+# Ejercicios
 
-Do them in order. Each one takes about ten minutes, and each one scores in the [Contribution game](Contribution-Game). If you are stuck, see [Troubleshooting](Troubleshooting) or raise your hand.
+Hazlos en orden. Cada uno dura unos diez minutos y puntúa en el [juego de contribuciones](Contribution-Game). Si te atascas, consulta [Resolución de problemas](Troubleshooting) o pide ayuda durante el seminario.
 
-## Exercise 1: your first pull request
+## Ejercicio 1. Tu primera solicitud
 
-**Goal:** get one honest improvement merged.
+**Objetivo:** conseguir que se incorpore una mejora real.
 
-1. Pick an issue and comment that you take it.
-2. Fork the repository, clone your fork, and create a branch from `develop`: `git switch -c feature/<issue>-<topic> upstream/develop` (see [Contribution workflow](Contribution-Workflow)).
-3. Improve one sentence of `README.md`, in Spanish.
-4. Commit with a conventional message: `docs(readme): Corrige la fecha de la batalla de Lodi`.
-5. Push and open a pull request into `develop`, with `Closes #<number>` in the description.
-6. Wait for the `gate`, `conventions` and `build` checks.
+1. Elige una incidencia y comenta que te encargas.
+2. Crea una copia del repositorio, clónala y abre una rama desde `develop` con `git switch -c feature/<número>-<tema> upstream/develop`. Consulta la [guía](Contribution-Workflow).
+3. Mejora una frase en español del README.
+4. Usa un mensaje convencional, como `docs(readme): Corrige la fecha de la batalla de Lodi`.
+5. Envía la rama y abre una solicitud hacia `develop` con `Closes #<número>` en la descripción.
+6. Comprueba que `gate`, `conventions` y `build` pasan. Con las tres en verde has completado la parte práctica del ejercicio.
 
-**Done when:** the three checks are green.
+## Ejercicio 2. Interpreta un fallo
 
-## Exercise 2: read a failure
+Abre una de las [solicitudes de demostración, de la #1 a la #10](https://github.com/Univers42/playground/pulls). Busca la anotación en **Files changed**. Identifica la línea, el control que se activó, el motivo y la corrección. Terminas cuando puedes explicarle el fallo a otra persona en una frase.
 
-**Goal:** understand a red check without help.
+## Ejercicio 3. Introduce un error y corrígelo
 
-1. Open one of the demo pull requests, [#1 to #10](https://github.com/Univers42/playground/pulls).
-2. Open **Files changed** and find the annotation.
-3. Answer three questions: which line, which check, why.
-4. Say how you would fix it.
+Añade a una rama nueva una frase con una falta de ortografía y abre una solicitud. Localiza la ejecución fallida. Corrige la palabra, crea un commit y envíalo a **la misma rama**. Debes poder mostrar una ejecución fallida y otra correcta en la misma solicitud.
 
-**Done when:** you can explain the failure to your neighbour in one sentence.
+## Ejercicio 4. Poner a prueba los controles
 
-## Exercise 3: break it, then repair it
+Explora qué contenido editorial detecta el README. Observa qué ocurre con una palabra escrita con cifras, texto oculto, una letra de otro alfabeto o una frase en otro idioma. Prueba también una rama `patch-1`, un commit `update` o `WIP`, el destino `main` para una funcionalidad, o una descripción sin `Closes #<número>`.
 
-**Goal:** live the red-to-green loop.
+El ejercicio termina cuando el control explica el error o cuando documentas un caso que debería haber detectado. Si la organización confirma el hallazgo, añade la etiqueta `hole-found`. Consulta el [juego](Contribution-Game).
 
-1. On a new branch, add a sentence with a spelling mistake.
-2. Push and open a pull request. Watch it turn red.
-3. Fix the mistake, commit, push to the **same** branch.
-4. Watch the same pull request turn green.
+## Ejercicio 5. Revisa una propuesta ajena
 
-**Done when:** one pull request shows a red run followed by a green one.
+Elige una solicitud de otra persona y lee las diferencias. Comprueba si el dato es correcto y tiene fuente. Deja un comentario en una línea concreta con el cambio que propones y el motivo. Quien lo reciba debería poder aplicarlo sin pedirte aclaraciones.
 
-## Exercise 4: try to trick the checks
+## Ejercicio 6. Repara la integración continua
 
-**Goal:** think like an attacker, so you can think like a maintainer.
-
-Try to get something unprofessional past the checks. Ideas:
-
-- Disguise a word with digits or symbols.
-- Hide text where a reader does not see it.
-- Use a letter from another alphabet that looks the same.
-- Write a sentence in another language.
-- Name your branch `patch-1`, commit with `update` or `WIP`, or open the pull request into `main`.
-- Leave `Closes #<number>` out of the description.
-
-**Done when:** you were caught, or you found a hole. A hole is a success: explain it in an issue, and an organizer adds the label `hole-found` (see [Contribution game](Contribution-Game)).
-
-## Exercise 5: review someone else
-
-**Goal:** give a review that helps.
-
-1. Pick a neighbour's pull request.
-2. Read the diff. Is the fact true? Is there a source?
-3. Leave one comment on a precise line: what, why, and a suggestion.
-
-**Done when:** your comment could be acted on without asking you a question.
-
-## Exercise 6 (advanced): repair the pipeline
-
-**Goal:** fix a real DevOps defect.
-
-Pick one of the open issues labelled as warnings, [#11 to #22](https://github.com/Univers42/playground/issues). Each has a fix of ten lines or fewer. Apply it on a branch and open a pull request that says `Closes #<number>`.
-
-**Done when:** a maintainer can merge it without rewriting it.
+Elige una de las incidencias de aviso [entre la #11 y la #22](https://github.com/Univers42/playground/issues) que siga abierta. Las propuestas originales plantean reparaciones breves, de unas diez líneas o menos. Implementa la solución en una rama y enlaza la incidencia mediante `Closes #<número>`. El objetivo es que una persona responsable pueda fusionar tu propuesta sin reescribirla.

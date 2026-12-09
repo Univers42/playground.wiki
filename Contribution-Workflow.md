@@ -1,109 +1,82 @@
-# Contribution workflow
+# Cómo contribuir
 
-The path of a change, from your idea to the published site. We follow **gitflow**: `main` holds what is published, `develop` holds what comes next, and both only change through pull requests.
+Seguimos **gitflow**. La rama `main` contiene lo publicado y `develop` reúne el trabajo para la siguiente versión. Los cambios entran en ambas ramas mediante solicitudes de cambios.
 
-## 1. Pick an issue
+## 1. Elige una incidencia
 
-Open an [issue](https://github.com/Univers42/playground/issues) or pick an open one, and comment that you take it. Every pull request must name the issue it solves.
+Abre una [incidencia](https://github.com/Univers42/playground/issues) o elige una abierta y comenta que te encargas. Identifica en tu propuesta la incidencia que resuelves.
 
-## 2. Get your own copy
+## 2. Prepara tu copia
 
-1. Open <https://github.com/Univers42/playground> and click **Fork**.
-2. Clone your fork: `git clone https://github.com/<you>/playground.git`
-3. Enter it and link the original repository:
+Abre <https://github.com/Univers42/playground> y selecciona **Fork**. Sustituye `TU-USUARIO` por tu nombre de GitHub:
 
 ```sh
+git clone https://github.com/TU-USUARIO/playground.git
 cd playground
 git remote add upstream https://github.com/Univers42/playground.git
 git fetch upstream
 ```
 
-## 3. Work on a branch that starts from `develop`
+## 3. Crea una rama
 
 ```sh
-git switch -c feature/12-lodi-date upstream/develop
+git switch -c feature/12-fecha-lodi upstream/develop
 ```
 
-The branch name is checked:
-
-| Branch | Starts from | Merges into | Example |
+| Rama | Origen | Destino | Ejemplo |
 |---|---|---|---|
-| `feature/<topic>` | `develop` | `develop` | `feature/12-lodi-date` |
-| `bugfix/<topic>` | `develop` | `develop` | `bugfix/broken-link` |
-| `release/<x.y.z>` | `develop` | `main` | `release/1.1.0` (organizers) |
-| `hotfix/<topic>` | `main` | `main` | `hotfix/1.0.1` (organizers) |
+| `feature/<tema>` | `develop` | `develop` | `feature/12-fecha-lodi` |
+| `bugfix/<tema>` | `develop` | `develop` | `bugfix/enlace-roto` |
+| `release/<x.y.z>` | `develop` | `main` | `release/1.1.0` (organización) |
+| `hotfix/<tema>` | `main` | `main` | `hotfix/1.0.1` (organización) |
 
-The topic is lowercase, with hyphens, without accents. `patch-1`, `fix_typo` or `Feature/Lodi` are refused.
+Escribe el tema en minúsculas, con guiones y sin tildes. Se rechazan nombres como `patch-1`, `fix_typo` y `Feature/Lodi`. Si usas [git-flow](https://github.com/petervanderdoes/gitflow-avh), ejecuta `git branch main upstream/main`, `git flow init -d` y `git flow feature start 12-fecha-lodi`.
 
-With [git-flow](https://github.com/petervanderdoes/gitflow-avh): `git branch main upstream/main`, then `git flow init -d` and `git flow feature start 12-lodi-date`.
+## 4. Haz un cambio concreto
 
-## 4. Make one change
+Edita el README, los estilos, el HTML o el archivo indicado en la incidencia. Un cambio centrado en un solo asunto facilita que otra persona lo revise línea por línea.
 
-Edit `README.md`, the styles, the HTML or anything the issue asks for. Keep the change small and about one thing. A reviewer can read ten lines carefully; nobody reads five hundred.
+## 5. Comprueba el cambio antes de enviarlo
 
-## 5. Check before you push
+Ejecuta `make check` para compilar el sitio y comprobar el README, la rama y los commits. Si falta una herramienta, el mensaje indica dónde obtenerla. Con solo Docker puedes usar `make docker-check`. El comando `make` sirve la página en <http://localhost:8000>. Corrige los avisos antes de enviarla. Consulta el [control de calidad](README-Quality-Gate).
 
-```sh
-make check
-```
+## 6. Escribe un mensaje de commit convencional
 
-It builds the site, runs the README gate and checks your branch name and commits, as the pull request will. Every problem comes with the way to fix it. If a tool is missing, `make` names it and where to get it; `make docker-check` runs the same checks with only Docker installed. `make` alone serves the site on <http://localhost:8000> so you can see your change.
-
-If it prints findings, fix them now. It is faster than waiting for the server to tell you. See [README quality gate](README-Quality-Gate).
-
-## 6. Commit with a conventional message
-
-The first `make` turns on the hook that checks each message as you commit. Without `make`, turn it on yourself:
-
-```sh
-git config core.hooksPath .githooks
-```
-
-Then:
+El primer `make` activa la comprobación local. También puedes hacerlo con `git config core.hooksPath .githooks`.
 
 ```sh
 git add README.md
 git commit -m "docs(readme): Corrige la fecha de la batalla de Lodi"
 ```
 
-The message is `type(scope): Description`:
+El formato es `tipo(ámbito): Descripción`. El tipo se escribe en minúsculas: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` o `revert`. El ámbito identifica la parte modificada, como `readme`, `wiki`, `css` o `gate`. La descripción debe tener entre 25 y 170 caracteres, comenzar con mayúscula y terminar sin punto. Se rechazan `WIP`, `debug`, `temporary`, `fixup!` y `squash!` en cualquier parte del mensaje. Un mensaje como `update` tampoco cumple las reglas.
 
-- `type` is one of `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`, in lowercase.
-- The `scope` is required and names the part you changed: `readme`, `wiki`, `css`, `gate`…
-- The description has 25 to 170 characters, starts with an uppercase letter and does not end with a period.
-- `WIP`, `debug`, `temporary`, `fixup!` and `squash!` are refused anywhere in the message.
-
-`update` is not a message.
-
-## 7. Push and open the pull request into `develop`
+## 7. Envía la rama y abre la solicitud
 
 ```sh
-git push -u origin feature/12-lodi-date
+git push -u origin feature/12-fecha-lodi
 ```
 
-GitHub prints a link. Open it and check that the base branch is **`develop`**. Give the pull request a title in the same format as a commit, explain **what** you changed and **why**, add your source for any fact, and end the description with `Closes #12`.
+Abre el enlace que imprime GitHub. Para una mejora, selecciona **`develop`** como destino. Escribe el título como un mensaje de commit, explica qué cambiaste y por qué, cita las fuentes de los datos y enlaza la incidencia real con una línea como `Closes #12`.
 
-## 8. Read the result
+## 8. Lee el resultado
 
-Three checks run within a minute or two:
-
-| Check | What it looks at |
+| Control | Qué comprueba |
 |---|---|
-| `gate` | The quality of `README.md`. |
-| `conventions` | The branch name and target, the issue link, the title and every commit message. |
-| `build` | The site still builds. |
+| `gate` | Calidad del README. |
+| `conventions` | Ramas, incidencia enlazada, título y mensajes de commit. |
+| `build` | Compilación del sitio. |
 
-- **Green:** wait for a review.
-- **Red:** open the **Files changed** tab or the check's summary. Each finding says what to change. Fix, commit, push to the same branch; the checks run again by themselves. See [Troubleshooting](Troubleshooting#conventions).
+Los resultados suelen aparecer en uno o dos minutos. Si pasan, espera la revisión. Si fallan, lee el resumen o las anotaciones en **Files changed**. Corrige el error y vuelve a enviar a la misma rama para repetir las comprobaciones. Consulta [Resolución de problemas](Troubleshooting#convenciones).
 
-## 9. After the merge
+## 9. Después de la fusión
 
-The site is rebuilt when `develop` is released into `main`. Delete your branch; its job is done.
+Cuando el contenido de `develop` se publica en `main`, el sitio vuelve a compilarse. Una vez confirmada la fusión y comprobado que no tienes trabajo local pendiente, puedes limpiar la rama local:
 
 ```sh
 git switch develop
 git pull upstream develop
-git branch -D feature/12-lodi-date
+git branch -D feature/12-fecha-lodi
 ```
 
-`-D` is needed because pull requests are squashed into one commit, so Git does not see your own commits in `develop`.
+Una fusión mediante **Squash and merge** crea un commit nuevo: Git puede seguir considerando que los commits originales de tu rama están sin fusionar.

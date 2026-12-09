@@ -1,39 +1,33 @@
-# DevOps lessons
+# Lecciones de DevOps
 
-DevOps is less a set of tools than a habit: make the right thing easy, make the wrong thing visible, and repair in the open.
+En este repositorio practicamos cómo detectar un error, repararlo en público y facilitarle el trabajo a la siguiente persona. Cada incidencia recoge un caso del proyecto y una propuesta de solución.
 
-This page lists what we got wrong in this repository. Every line links to an issue with the reason and a short repair.
+## Qué salió mal
 
-## The mistakes
-
-| Lesson | What we did | Issue |
+| Lección | Qué ocurrió | Incidencia |
 |---|---|---|
-| A check that does not block is a suggestion | Left `main` unprotected | [#11](https://github.com/Univers42/playground/issues/11), fixed |
-| Do not let the accused write the verdict | A pull request can edit its own workflow | [#12](https://github.com/Univers42/playground/issues/12) |
-| Never debug on the shared branch | Five red commits on `main`, then a rewritten history | [#13](https://github.com/Univers42/playground/issues/13) |
-| Pin what you run | Actions referenced by movable tags | [#14](https://github.com/Univers42/playground/issues/14) |
-| Same input, same output | No lockfile for the site build | [#15](https://github.com/Univers42/playground/issues/15) |
-| Verify what you download | Tools fetched at run time without hashes | [#16](https://github.com/Univers42/playground/issues/16) |
-| Deploy only what passed | The site ships without waiting for the gate | [#17](https://github.com/Univers42/playground/issues/17) |
-| Turn on the free safety nets | Secret scanning and security updates were off | [#18](https://github.com/Univers42/playground/issues/18) |
-| "Works on my machine" is not a test | Linting ran on one laptop only | [#19](https://github.com/Univers42/playground/issues/19) |
-| History is documentation | Commits named `update` | [#20](https://github.com/Univers42/playground/issues/20), fixed |
-| Keep red meaningful | Ten permanent failing pull requests | [#21](https://github.com/Univers42/playground/issues/21) |
-| Someone must own each file | No code owners, no template | [#22](https://github.com/Univers42/playground/issues/22) |
+| Un control debe poder bloquear la fusión. | `main` estuvo desprotegida. | [#11](https://github.com/Univers42/playground/issues/11), resuelta |
+| Protege el control que decide si se acepta el cambio. | Una propuesta podía editar su propio flujo de evaluación. | [#12](https://github.com/Univers42/playground/issues/12) |
+| Depura en una rama propia. | Fallaron cinco commits de `main` y después se reescribió el historial. | [#13](https://github.com/Univers42/playground/issues/13) |
+| Fija el código que ejecutas. | Las acciones estaban referenciadas mediante etiquetas móviles. | [#14](https://github.com/Univers42/playground/issues/14) |
+| Haz reproducible la compilación. | Faltaba un archivo de bloqueo. | [#15](https://github.com/Univers42/playground/issues/15) |
+| Verifica las descargas. | Se obtenían herramientas durante la ejecución sin comprobar su integridad. | [#16](https://github.com/Univers42/playground/issues/16) |
+| Publica solo lo que ha superado los controles. | El despliegue no esperaba al control del README. | [#17](https://github.com/Univers42/playground/issues/17) |
+| Activa las protecciones disponibles. | El análisis de secretos y las actualizaciones de seguridad estaban desactivados. | [#18](https://github.com/Univers42/playground/issues/18) |
+| Automatiza las pruebas que haces en tu equipo. | El análisis estático solo se había pasado en un portátil. | [#19](https://github.com/Univers42/playground/issues/19) |
+| El historial también documenta el proyecto. | Había commits llamados `update`. | [#20](https://github.com/Univers42/playground/issues/20), resuelta |
+| Haz que los fallos reales se distingan. | Diez solicitudes de demostración permanecían en rojo. | [#21](https://github.com/Univers42/playground/issues/21) |
+| Asigna responsables a los archivos sensibles. | Faltaban responsables y plantillas. | [#22](https://github.com/Univers42/playground/issues/22) |
 
-## What went right
+## Qué funcionó
 
-- **Reuse before writing.** The gate is about 330 lines because the hard work is done by existing tools.
-- **The gate tests itself.** Before judging a README it proves it still catches known tricks.
-- **Least privilege.** Each job gets only the permission it needs.
-- **Policy in one file.** What is allowed is data (`readme-gate.toml`), reviewed like any change.
-- **Honest limits.** What the tool cannot catch is written down.
+El control pudo mantenerse en unas 330 líneas porque reutilizaba herramientas existentes. Antes de revisar cada README, comprueba con ejemplos conocidos que sus propias reglas siguen funcionando. Cada trabajo recibe los permisos que necesita. La política se revisa como cualquier otro cambio en `readme-gate.toml`, y las limitaciones conocidas quedan documentadas.
 
-## Principles to take home
+## Qué aplicar en otro proyecto
 
-1. Automate the boring checks, so people review what matters.
-2. Fail early: on the laptop before the server, on the pull request before `main`.
-3. Small changes, often. Large changes hide mistakes.
-4. If it is not in version control, it does not exist.
-5. A red build is the team's first priority.
-6. Write the mistake down. The issue you open today saves the next person an afternoon.
+1. Automatiza los controles repetitivos para dedicar la revisión humana a las decisiones importantes.
+2. Detecta el error en el equipo local o en la solicitud antes de que llegue a `main`.
+3. Envía cambios pequeños y frecuentes para facilitar la revisión.
+4. Guarda en el control de versiones lo necesario para reproducir el trabajo.
+5. Da prioridad a reparar una compilación fallida que afecta al equipo.
+6. Documenta el fallo y su solución en una incidencia accesible a la siguiente persona.

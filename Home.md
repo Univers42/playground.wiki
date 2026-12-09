@@ -1,33 +1,29 @@
-# Playground wiki
+# Wiki de Playground
 
-This repository is the practice ground for a two-hour seminar on **GitHub and the DevOps mindset**. The subject of the article is Napoleon Bonaparte; the real subject is how a team keeps a shared document healthy while many people change it.
+Este es el espacio de prácticas de un seminario de dos horas sobre **GitHub y la cultura DevOps**. El artículo trata sobre Napoleón Bonaparte. El taller enseña a mantener un documento compartido mientras muchas personas lo modifican: abrirás una propuesta, leerás el diagnóstico de una comprobación y corregirás el cambio.
 
-You will not only read about pull requests, automated checks and deployments. You will open a pull request, watch a machine refuse it, understand why, and fix it.
+## Qué contiene el repositorio
 
-## What is in the repository
-
-| Part | What it is |
+| Elemento | Función |
 |---|---|
-| `README.md` | A Spanish article about Napoleon. This is the "product". |
-| [Published site](https://univers42.github.io/playground/) | The article rendered as a web page, redeployed on every change to `main`. |
-| README quality gate | An automatic check that every proposed change must pass. |
-| Issues, discussions, pull requests | Real examples of how a team talks about its work. |
+| `README.md` | Presenta el juego, el seminario y los primeros pasos. |
+| [Sitio publicado](https://univers42.github.io/playground/) | Muestra el artículo de `napoleon.omd` y se actualiza al publicar en `main`. |
+| Control del README | Comprueba automáticamente el documento de cada propuesta. |
+| Incidencias, debates y solicitudes | Recogen ejemplos reales de colaboración en equipo. |
 
-## Start here
+## Por dónde empezar
 
-1. [Project overview](Project-Overview): how the pieces fit together.
-2. [Contribution workflow](Contribution-Workflow): from fork to merged pull request.
-3. [README quality gate](README-Quality-Gate): what the check looks for and how to read a failure.
-4. [Exercises](Exercises): the hands-on part of the seminar.
+1. [Descripción del proyecto](Project-Overview): archivos y herramientas.
+2. [Cómo contribuir](Contribution-Workflow): desde tu copia hasta la fusión.
+3. [Control de calidad del README](README-Quality-Gate): qué comprueba y cómo interpretar un fallo.
+4. [Ejercicios](Exercises): las prácticas del seminario.
 
-## Go deeper
+## Para profundizar
 
-- [CI/CD pipeline](CI-CD-Pipeline): the two workflows and the security choices behind them.
-- [DevOps lessons](DevOps-Lessons): the mistakes we made in this very repository, and how to repair them.
-- [Troubleshooting](Troubleshooting): the errors you are most likely to meet.
+- [Integración y despliegue continuos](CI-CD-Pipeline): flujos y decisiones de seguridad.
+- [Lecciones de DevOps](DevOps-Lessons): errores del proyecto y sus soluciones.
+- [Resolución de problemas](Troubleshooting): diagnósticos frecuentes.
 
-## Where to talk
+## Dónde participar
 
-- A question: [Discussions, Q&A](https://github.com/Univers42/playground/discussions/categories/q-a).
-- A defect or a false alarm of the check: [Issues](https://github.com/Univers42/playground/issues).
-- A change to the article: a pull request.
+Plantea tus preguntas en [el foro de preguntas y respuestas](https://github.com/Univers42/playground/discussions/categories/q-a). Para comunicar un defecto o un falso positivo, abre una [incidencia](https://github.com/Univers42/playground/issues). Para cambiar el artículo, abre una solicitud de cambios.

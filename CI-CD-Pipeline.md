@@ -1,75 +1,50 @@
-# CI/CD pipeline
+# Integración y despliegue continuos
 
-Four workflows live in `.github/workflows/`. Three of them run on every pull request and must be green before it can be merged.
+Hay cuatro flujos en `.github/workflows/`. Tres de ellos evalúan cada solicitud de cambios.
 
-## `readme-gate.yml`: continuous integration
+## Integración continua con readme-gate.yml
 
-**Check:** `gate`. **Runs on:** every pull request, every push to `main` or `develop`, and on demand.
+El trabajo `gate` se ejecuta en cada solicitud, con cada envío a `main` o `develop` y bajo demanda.
 
-| Step | Why |
+| Paso | Motivo |
 |---|---|
-| Check out the base branch | The gate and its policy come from the branch the pull request targets, not from the proposal. |
-| Take `README.md` from the pull request | Only that one file crosses over, as data. Nothing from the proposal is executed. |
-| Set up Node.js, Java, Python 3.12 | The tools the gate calls. |
-| Cache LanguageTool | Avoids a large download on every run. |
-| Self-test | The gate first proves it still catches 27 known tricks. A broken gate fails loudly instead of passing everything. |
-| Check `README.md` | The real verdict. |
+| Descargar la rama de destino | El control y su política proceden de una rama mantenida. |
+| Leer el README propuesto | Solo se toma el archivo como dato. |
+| Preparar Node.js, Java y Python 3.12 | Son los entornos que necesitan las herramientas. |
+| Guardar LanguageTool en caché | Evita repetir una descarga grande. |
+| Ejecutar las autopruebas | El control debe detectar los 27 casos conocidos antes de evaluar el README. |
+| Comprobar `README.md` | Genera el diagnóstico de la propuesta. |
 
-### Security choices
+El token solo tiene lectura de contenido, las credenciales se descartan tras la descarga y los mensajes se escapan para que el texto del README no se interprete como instrucciones en los registros. Se rechazan los enlaces simbólicos llamados `README.md`.
 
-- The job token is read-only (`permissions: contents: read`).
-- Credentials are not kept after checkout.
-- Messages printed by the gate are escaped, so text in a README cannot inject commands into the log.
-- A symbolic link named `README.md` is refused.
+## Ramas y commits con conventions.yml
 
-## `conventions.yml`: branches and commits
+El trabajo `conventions` se ejecuta al abrir o actualizar una solicitud y cuando se editan su título o descripción. Lee `scripts/conventions.py` y la configuración de commitlint desde la rama predeterminada. Descarga los commits de la propuesta como datos y contrasta el hook `.githooks/commit-msg` con las reglas de [commitlint](https://commitlint.js.org/). Comprueba ramas de origen y destino, el enlace `Closes #<número>`, el título y los mensajes de commit. Cada diagnóstico identifica la parte afectada.
 
-**Check:** `conventions`. **Runs on:** every pull request, and again when its title or description is edited.
+## Despliegue con pages.yml
 
-1. Checks out `scripts/conventions.py` and `commitlint.config.mjs` from the default branch (`develop`), never from the proposal.
-2. Fetches the pull request's commits as data.
-3. Self-tests: the rules give the expected verdicts, and the local hook in `.githooks/commit-msg` agrees with commitlint.
-4. Checks the branch name and target (gitflow), the `Closes #<number>` link, the title, and every commit message with [commitlint](https://commitlint.js.org/).
+El trabajo `build` compila en cada solicitud y tras cada envío a `main`. Descarga el repositorio y una revisión concreta del motor de representación, y transforma el artículo en una página HTML estática. Las solicitudes solo compilan; el despliegue a GitHub Pages corresponde al trabajo con permisos de escritura al publicar la versión.
 
-Each problem is printed on its own line with where it is: the branch, the description, the title or a commit.
+## Marcador con game.yml
 
-## `pages.yml`: continuous deployment
+Responde a incidencias, comentarios, debates, ediciones de la wiki, copias, estrellas y resultados de `gate` y `conventions`. Espera un minuto para agrupar eventos, recalcula todo el marcador desde GitHub y escribe la clasificación en la incidencia fijada. Puede leer los datos necesarios y editar incidencias. Las propuestas de copias externas puntúan a través de las comprobaciones que activan. Consulta el [juego de contribuciones](Contribution-Game).
 
-**Check:** `build`. **Runs on:** every push to `main`, and every pull request.
+## Reglas de rama
 
-1. Checks out the repository and the rendering engine at a fixed commit.
-2. Builds one static HTML page from the article.
-3. On `main` only, publishes it to GitHub Pages. A pull request only proves that the site still builds.
+- Cada cambio en `main` o `develop` pasa por una solicitud con dos aprobaciones, conversaciones resueltas y comprobaciones actualizadas.
+- `gate`, `conventions` y `build` deben proceder de GitHub Actions y aprobar el cambio.
+- Se impiden los envíos forzados y la eliminación de las ramas protegidas.
+- `develop` admite agrupar los commits de una funcionalidad. En `main` se utiliza un commit de fusión para conservar el historial de publicación y permitir la incorporación posterior a `develop`.
+- El trabajo `conventions` aplica las reglas de nombres de ramas y mensajes.
 
-The build job can only read. Only the deploy job may write to Pages.
+## Limitaciones documentadas
 
-## `game.yml`: the scoreboard
-
-**Runs on:** issues, comments, discussions, wiki edits, forks, stars, and after the `gate` and `conventions` checks. See [Contribution game](Contribution-Game).
-
-It waits a minute so a burst of events is counted in one run, then rebuilds the whole scoreboard from GitHub and writes it into the pinned issue. Its token can read the repository and write issues, nothing else. A pull request from a fork never runs it directly: it counts through the checks it triggered.
-
-## Branch rules
-
-A ruleset protects `main` and `develop`:
-
-- Every change goes through a pull request.
-- `gate`, `conventions` and `build` must pass, and they must come from GitHub Actions.
-- Force pushes and deleting the branch are blocked.
-- `develop` takes squashed pull requests, so each feature is one commit. `main` only takes merge commits, so releases keep their history and `main` can be merged back into `develop`.
-
-Branch names and commit messages cannot be enforced by a ruleset on a free plan, so the `conventions` check does it.
-
-## Known limits
-
-We document our weak points instead of hiding them. Each has an issue with its repair.
-
-| Limit | Issue |
+| Asunto | Seguimiento |
 |---|---|
-| A pull request can edit the workflow that judges it | [#12](https://github.com/Univers42/playground/issues/12) |
-| The site deploys without waiting for the gate | [#17](https://github.com/Univers42/playground/issues/17) |
-| Actions are pinned by tag, not by commit | [#14](https://github.com/Univers42/playground/issues/14) |
+| Una solicitud puede modificar el flujo que la evalúa. | [#12](https://github.com/Univers42/playground/issues/12) |
+| El despliegue puede iniciarse sin esperar al control del README. | [#17](https://github.com/Univers42/playground/issues/17) |
+| Las etiquetas de las acciones pueden cambiar de commit. | [#14](https://github.com/Univers42/playground/issues/14) |
 
-## Why not `pull_request_target`?
+## Elección del evento
 
-It would run the workflow file from `main`, which is what we want. GitHub blocks that event by default on public repositories, because it is easy to misuse. We use `pull_request` and take the script and the policy from `main` explicitly. Closing the remaining gap is issue #12.
+El proyecto utiliza `pull_request` y selecciona explícitamente el origen de los scripts y de la política. Se descartó `pull_request_target` por las restricciones y los riesgos que encontró el equipo al ejecutar el flujo con el contexto de la rama de destino. La incidencia #12 recoge el riesgo pendiente relativo al propio archivo de flujo.

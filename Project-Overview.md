@@ -1,46 +1,38 @@
-# Project overview
+# Descripción del proyecto
 
-## The idea
+## La idea
 
-One document, many authors, no chaos. The article is small on purpose, so the attention goes to the process around it.
+El artículo es breve para que el trabajo del seminario se concentre en cómo colaborar. Una persona propone un cambio, los controles lo comprueban y otras personas lo revisan. Si falla una prueba, la corrección se envía a la misma rama. Una vez publicada la versión en `main`, el sitio se actualiza.
 
-```text
-contributor ──► pull request ──► quality gate ──► review ──► main ──► published site
-                                     │
-                                     └── red: fix and push again
-```
+## Archivos
 
-## Files
-
-| Path | Role |
+| Ruta | Función |
 |---|---|
-| `README.md` | Presents the game, the seminar it was built for and how to start, in Spanish. The gate checks it. |
-| `index.omd` | The page about Napoleon that the site is built from. |
-| `Makefile` | One command per task: `make` serves the site on localhost, `make check` runs the checks of a pull request, `make help` lists the rest. |
-| `Dockerfile` | Every tool the `Makefile` needs, for `make docker` and `make docker-check` on a machine where installing them fails. |
-| `scripts/readme_gate.py` | The quality gate: one Python file that calls existing tools. |
-| `readme-gate.toml` | The policy of the gate: language, allowed characters, vocabulary, blocked words. |
-| `.markdownlint-cli2.jsonc` | The Markdown rules. |
-| `scripts/build.mjs`, `src/` | The build that turns the article into a web page. |
-| `.github/workflows/readme-gate.yml` | Runs the gate on every pull request and on `main` and `develop`. |
-| `.github/workflows/conventions.yml`, `scripts/conventions.py`, `commitlint.config.mjs` | Check branch names, issue links and commit messages on every pull request. |
-| `.githooks/commit-msg` | The same commit rules on your laptop, from [Univers42/scripts](https://github.com/Univers42/scripts). |
-| `.github/workflows/pages.yml` | Builds the site on every pull request, and deploys it on every push to `main`. |
-| `.github/workflows/game.yml`, `scripts/game.py` | The [Contribution game](Contribution-Game) scoreboard. |
-| `.github/CONTRIBUTING.md` | The rules for contributors (in Spanish). |
+| `README.md` | Presentación del seminario y del juego en español. Es el documento que evalúa el control de calidad. |
+| `napoleon.omd` | Artículo sobre Napoleón a partir del que se construye la página. |
+| `Makefile` | `make` sirve el sitio, `make check` comprueba la propuesta y `make help` enumera las tareas. |
+| `Dockerfile` | Reúne las herramientas para ejecutar `make docker` y `make docker-check`. |
+| `scripts/readme_gate.py` | Coordina las herramientas de análisis del README. |
+| `.github/readme-gate.toml` | Define idioma, caracteres, vocabulario y palabras restringidas. |
+| `.github/.markdownlint-cli2.jsonc` | Reglas de estructura Markdown. |
+| `scripts/build.mjs`, `src/` | Transforman el artículo en la página web. |
+| `.github/workflows/readme-gate.yml` | Comprueba el README en las solicitudes y en las ramas `main` y `develop`. |
+| `.github/workflows/conventions.yml`, `scripts/conventions.py`, `.github/commitlint.config.mjs` | Comprueban las ramas, los enlaces a incidencias y los mensajes de commit. |
+| `.githooks/commit-msg` | Aplica las convenciones locales. Procede de [Univers42/scripts](https://github.com/Univers42/scripts). |
+| `.github/workflows/pages.yml` | Compila cada propuesta y despliega los envíos a `main`. |
+| `.github/workflows/game.yml`, `scripts/game.py` | Generan el [marcador del juego](Contribution-Game). |
+| `.github/CONTRIBUTING.md` | Guía para quienes contribuyen. |
 
-## Tools the gate reuses
+## Herramientas del control
 
-The gate does not reinvent anything. It orchestrates programs that already do each job well.
-
-| Concern | Tool |
+| Comprobación | Herramienta |
 |---|---|
-| Markdown structure | markdownlint |
-| Spelling and grammar | LanguageTool |
-| Language of each sentence | lingua |
-| Vulgar words | glin-profanity |
-| Reading the Markdown | markdown-it-py |
+| Estructura Markdown | markdownlint |
+| Ortografía y gramática | LanguageTool |
+| Idioma de cada frase | lingua |
+| Expresiones vulgares | glin-profanity |
+| Lectura de Markdown | markdown-it-py |
 
-## The published site
+## Sitio publicado
 
-Every push to `main` rebuilds the page at <https://univers42.github.io/playground/>. The rendering engine is fetched at a fixed commit, so the same source always gives the same page.
+Cada envío a `main` reconstruye la página en <https://univers42.github.io/playground/>. El motor de representación se descarga desde un commit concreto para que la compilación utilice la misma revisión del motor.
